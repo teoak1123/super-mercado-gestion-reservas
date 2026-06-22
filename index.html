@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMI - Sistema de Abastecimiento y Módulos de Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+            <h1>SAMI</h1>
+            <span class="subtitle">Plataforma de Control de Suministros</span>
+        </div>
+        <nav class="main-nav">
+            <button class="nav-btn active" data-target="dashboard-section">Panel Central</button>
+            <button class="nav-btn" data-target="inventory-section">Registro de Stock</button>
+            <button class="nav-btn" data-target="allocations-section">Asignaciones y Lotes</button>
+        </nav>
+    </header>
+
+    <main class="app-container">
+        <section id="dashboard-section" class="app-section active">
+            <div class="kpi-grid">
+                <div class="kpi-card glass-refraction">
+                    <h3>Valor Total Activos</h3>
+                    <p class="kpi-value" id="kpi-total-value">$0.00</p>
+                </div>
+                <div class="kpi-card glass-refraction">
+                    <h3>Índice de Rotación</h3>
+                    <p class="kpi-value">94.2%</p>
+                </div>
+                <div class="kpi-card glass-refraction warning">
+                    <h3>Alertas Críticas de Stock</h3>
+                    <p class="kpi-value" id="kpi-alerts-count">0</p>
+                </div>
+                <div class="kpi-card glass-refraction">
+                    <h3>Despachos Programados</h3>
+                    <p class="kpi-value" id="kpi-allocations-count">0</p>
+                </div>
+            </div>
+
+            <div class="dashboard-details">
+                <div class="panel glass-refraction">
+                    <h2>Monitoreo en Tiempo Real de Demanda</h2>
+                    <div class="telemetry-display">
+                        <div class="bar-chart-container">
+                            <div class="chart-bar" style="height: 85%;"><span>Perecederos</span></div>
+                            <div class="chart-bar" style="height: 45%;"><span>Lácteos</span></div>
+                            <div class="chart-bar" style="height: 65%;"><span>Abarrotes</span></div>
+                            <div class="chart-bar" style="height: 30%;"><span>Cuidado Personal</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventory-section" class="app-section">
+            <div class="section-header">
+                <h2>Gestión Operativa de Inventario</h2>
+                <button class="action-btn" id="open-product-modal">Registrar Item</button>
+            </div>
+
+            <div class="table-container glass-refraction">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>Código SKU</th>
+                            <th>Descripción</th>
+                            <th>Categoría</th>
+                            <th>Cantidad Disp.</th>
+                            <th>Precio Unitario</th>
+                            <th>Nivel Mínimo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="allocations-section" class="app-section">
+            <div class="section-header">
+                <h2>Planificación y Bloqueos de Carga</h2>
+                <button class="action-btn sync" id="open-allocation-modal">Generar Solicitud de Retiro</button>
+            </div>
+
+            <div class="table-container glass-refraction">
+                <table id="allocations-table">
+                    <thead>
+                        <tr>
+                            <th>ID Control</th>
+                            <th>Lote Asignado</th>
+                            <th>Solicitante</th>
+                            <th>Items Vinculados</th>
+                            <th>Fecha Límite</th>
+                            <th>Estado Actual</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allocations-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="product-modal" class="modal-backdrop">
+        <div class="modal-content glass-refraction">
+            <h2 id="modal-title">Formulario de Registro Técnico</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-idx">
+                <div class="form-group">
+                    <label for="prod-sku">Código de Barras / SKU</label>
+                    <input type="text" id="prod-sku" required>
+                </div>
+                <div class="form-group">
+                    <label for="prod-name">Nombre Comercial</label>
+                    <input type="text" id="prod-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="prod-category">Clasificación / Departamento</label>
+                    <select id="prod-category" required>
+                        <option value="Abarrotes">Abarrotes</option>
+                        <option value="Lácteos">Lácteos</option>
+                        <option value="Perecederos">Perecederos</option>
+                        <option value="Cuidado Personal">Cuidado Personal</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-qty">Unidades en Existencia</label>
+                        <input type="number" id="prod-qty" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-price">Costo Base Unitario ($)</label>
+                        <input type="number" id="prod-price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-min">Umbral Mínimo de Alerta</label>
+                        <input type="number" id="prod-min" min="0" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="close-product-modal">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Datos</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="allocation-modal" class="modal-backdrop">
+        <div class="modal-content glass-refraction">
+            <h2>Asignación Preventiva de Mercancía</h2>
+            <form id="allocation-form">
+                <div class="form-group">
+                    <label for="alloc-client">Identificación de Cliente / Canal Corporativo</label>
+                    <input type="text" id="alloc-client" required>
+                </div>
+                <div class="form-group">
+                    <label for="alloc-product">Selección de Producto Disponible</label>
+                    <select id="alloc-product" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="alloc-qty">Volumen de Reserva</label>
+                        <input type="number" id="alloc-qty" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="alloc-date">Fecha Expiración Retiro</label>
+                        <input type="date" id="alloc-date" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="close-allocation-modal">Abortar</button>
+                    <button type="submit" class="btn-primary">Confirmar Bloqueo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

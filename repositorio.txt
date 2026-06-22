@@ -1,0 +1,6 @@
+Evidencia: Codificación de módulos del software stand-alone, web y móvil (GA7-220501096-AA3-EV01)
+Aprendiz: Mateo Uribe Araiza
+Programa: Análisis y Desarrollo de Software (SENA)
+
+Enlace al repositorio oficial del proyecto:
+https://github.com/teoak1123/super-mercado-gestion-reservas.git
